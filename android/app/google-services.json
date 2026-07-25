@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "323549219007",
+    "firebase_url": "https://gps-tracking-a01d3-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "gps-tracking-a01d3",
+    "storage_bucket": "gps-tracking-a01d3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323549219007:android:94c2ad65df8d8e98b69e0a",
+        "android_client_info": {
+          "package_name": "com.example.appgps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPgYTvvD_JE9Qg-V2B9esVYkx7cQS4Q-c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323549219007:android:820681c714d07997b69e0a",
+        "android_client_info": {
+          "package_name": "com.example.gps_tracking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPgYTvvD_JE9Qg-V2B9esVYkx7cQS4Q-c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
