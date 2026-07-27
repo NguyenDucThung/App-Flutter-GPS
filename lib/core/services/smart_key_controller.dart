@@ -8,8 +8,8 @@ class SmartKeyController {
   factory SmartKeyController() => _instance;
   SmartKeyController._internal();
 
-  final String targetDeviceName = "Vario-Smartkey";
-  final String secretPassword = "ThuanAn_Vario_2026";
+  static const String targetDeviceName = "Vario-Smartkey";
+  static const String secretPassword = "ThuanAn_Vario_2026";
 
   bool _isProcessing = false;
   bool _isEnabled = false;
@@ -18,7 +18,7 @@ class SmartKeyController {
 
   bool get isEnabled => _isEnabled;
 
-  void startRadar() async {
+  Future<void> startRadar() async {
     if (_isEnabled) return;
     _isEnabled = true;
     debugPrint(">>> [RADAR] Hệ thống gác cổng thông minh đã BẬT.");
@@ -83,7 +83,7 @@ class SmartKeyController {
             : r.advertisementData.advName;
 
         if (devName == targetDeviceName) {
-          _isProcessing = true;
+          _isProcessing = true; // KHÓA LUỒNG BẢO VỆ
           debugPrint("🎯 ĐÃ TÌM THẤY XE XUẤT HIỆN! Tiến hành bắt tay ngầm...");
 
           try {
@@ -137,7 +137,8 @@ class SmartKeyController {
       }
     });
   }
-  void stopRadar() async {
+
+  Future<void> stopRadar() async {
     _isEnabled = false;
     _cycleTimer?.cancel();
     await _scanSubscription?.cancel();

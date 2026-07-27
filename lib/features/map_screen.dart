@@ -1,4 +1,3 @@
-// presentation/pages/map_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -13,41 +12,39 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
-  final LatLng _defaultStartPoint = const LatLng(10.891523, 106.758914);
   GoogleMapController? _mapController;
+  final LatLng _defaultPos = const LatLng(10.891523, 106.758914);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Vị trí xe thời gian thực')),
+      appBar: AppBar(title: const Text('Theo dõi xe di chuyển')),
       body: BlocBuilder<TrackingBloc, TrackingState>(
-        builder: (context, trackingState) {
-          LatLng myLocation = _defaultStartPoint;
-          if (trackingState is TrackingLoaded) {
-            myLocation = LatLng(
-              trackingState.location.latitude,
-              trackingState.location.longitude,
+        builder: (context, state) {
+          LatLng carLocation = _defaultPos;
+
+          if (state is TrackingLoaded) {
+            carLocation = LatLng(
+              state.location.latitude,
+              state.location.longitude,
             );
             
-            // Tự động di chuyển camera theo xe nếu map đã sẵn sàng
+            // Camera luôn bám đuổi theo xe
             _mapController?.animateCamera(
-              CameraUpdate.newLatLng(myLocation),
+              CameraUpdate.newLatLng(carLocation),
             );
           }
 
           return GoogleMap(
-            initialCameraPosition: CameraPosition(
-              target: myLocation,
-              zoom: 16.0,
-            ),
-            trafficEnabled: true,
+            initialCameraPosition: CameraPosition(target: carLocation, zoom: 17.0),
+            trafficEnabled: true, // Xem kẹt xe cho tab này
             onMapCreated: (controller) => _mapController = controller,
             markers: {
               Marker(
-                markerId: const MarkerId('vehicle'),
-                position: myLocation,
+                markerId: const MarkerId('live_car'),
+                position: carLocation,
                 icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
-                infoWindow: const InfoWindow(title: 'Vị trí xe'),
+                infoWindow: const InfoWindow(title: 'Xe đang ở đây'),
               ),
             },
           );
@@ -55,10 +52,10 @@ class _MapScreenState extends State<MapScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          final trackingState = context.read<TrackingBloc>().state;
-          if (trackingState is TrackingLoaded) {
-            final loc = LatLng(trackingState.location.latitude, trackingState.location.longitude);
-            _mapController?.animateCamera(CameraUpdate.newLatLngZoom(loc, 17));
+          final state = context.read<TrackingBloc>().state;
+          if (state is TrackingLoaded) {
+            _mapController?.animateCamera(CameraUpdate.newLatLngZoom(
+              LatLng(state.location.latitude, state.location.longitude), 18));
           }
         },
         child: const Icon(Icons.my_location),

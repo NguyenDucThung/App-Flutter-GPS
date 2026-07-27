@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'features/routing/data/repositories/routing_repository_impl.dart';
-import 'features/routing/domain/usecases/get_route_between_points.dart';
-import 'features/routing/presentation/bloc/routing_bloc.dart';
-import 'features/search/data/repositories/search_repository_impl.dart';
-import 'features/search/domain/usecases/search_places_usecase.dart';
-import 'features/search/presentation/bloc/search_bloc.dart';
 import 'features/tracking/data/repositories/tracking_repository_impl.dart';
 import 'features/tracking/domain/usecases/get_current_location_usecase.dart';
+import 'features/tracking/domain/usecases/find_vehicle_usecase.dart';
+import 'features/tracking/domain/usecases/call_vehicle_usecase.dart';
+import 'features/tracking/domain/usecases/get_route_points_usecase.dart';
+import 'features/tracking/domain/usecases/update_relative_phone_usecase.dart';
+import 'features/tracking/domain/usecases/update_owner_phone_usecase.dart';
 import 'features/tracking/presentation/bloc/tracking_bloc.dart';
 import 'features/tracking/presentation/bloc/tracking_event.dart';
 import 'home_screen.dart';
@@ -28,28 +27,28 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final trackingRepository = TrackingRepositoryImpl();
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(
           create: (_) => TrackingBloc(
-            getCurrentLocationUseCase: GetCurrentLocationUsecase(TrackingRepositoryImpl()),
+            getCurrentLocationUseCase: GetCurrentLocationUsecase(trackingRepository),
+            findVehicleUseCase: FindVehicleUseCase(trackingRepository),
+            callVehicleUseCase: CallVehicleUseCase(trackingRepository),
+            getRoutePointsUseCase: GetRoutePointsUseCase(trackingRepository),
+            updateRelativePhoneUseCase: UpdateRelativePhoneUseCase(trackingRepository),
+            updateOwnerPhoneUseCase: UpdateOwnerPhoneUseCase(trackingRepository),
           )..add(FetchLocationPressed()),
-        ),
-        BlocProvider(
-          create: (_) => RoutingBloc(
-            getRouteUseCase: GetRouteBetweenPointsUseCase(RoutingRepositoryImpl()),
-          ),
-        ),
-        BlocProvider(
-          create: (_) => SearchBloc(
-            searchPlacesUseCase: SearchPlacesUseCase(SearchRepositoryImpl()),
-          ),
         ),
       ],
       child: MaterialApp(
         title: 'Smart Key GPS',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.teal),
+        theme: ThemeData(
+          useMaterial3: true,
+          colorSchemeSeed: Colors.teal,
+        ),
         home: const HomeScreen(),
       ),
     );

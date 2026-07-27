@@ -10,30 +10,37 @@ class SettingsTab extends StatefulWidget {
 
 class _SettingsTabState extends State<SettingsTab> {
   final SmartKeyController _smartKey = SmartKeyController();
-  late bool _isRadarEnabled;
+  bool _isRadarEnabled = false;
 
   @override
   void initState() {
     super.initState();
+    // Đồng bộ trạng thái từ Singleton Controller
     _isRadarEnabled = _smartKey.isEnabled;
   }
 
-  void _handleToggle() {
-    setState(() {
-      if (_isRadarEnabled) {
-        _smartKey.stopRadar();
+  void _handleToggle() async {
+    if (_isRadarEnabled) {
+      await _smartKey.stopRadar();
+      setState(() {
         _isRadarEnabled = false;
-      } else {
-        _smartKey.startRadar();
+      });
+    } else {
+      await _smartKey.startRadar();
+      setState(() {
         _isRadarEnabled = true;
-      }
-    });
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Cài đặt Smart Key'), backgroundColor: Colors.teal, foregroundColor: Colors.white),
+      appBar: AppBar(
+        title: const Text('Cài đặt Smart Key'),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -65,8 +72,10 @@ class _SettingsTabState extends State<SettingsTab> {
               padding: EdgeInsets.all(40.0),
               child: Divider(),
             ),
-            const Text('Đang quét: Vario-Smartkey',
-              style: TextStyle(color: Colors.grey, fontSize: 12)),
+            const Text(
+              'Đang quét: Vario-Smartkey',
+              style: TextStyle(color: Colors.grey, fontSize: 12),
+            ),
           ],
         ),
       ),
